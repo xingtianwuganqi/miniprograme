@@ -1,9 +1,9 @@
 {
-  "backgroundColor":"#fff",
-  "backgroundTextStyle":"dark",
-  "navigationBarBackgroundColor": "#fff",
+  "backgroundColor":"@backgroundColor",
+  "backgroundTextStyle":"@backgroundTextStyle",
+  "navigationBarBackgroundColor": "@navBackgroundColor",
   "navigationBarTitleText": "评论",
-  "navigationBarTextStyle": "black",
+  "navigationBarTextStyle": "@navTextStyle",
   "enablePullDownRefresh": false,
   "onReachBottomDistance":100,
   "usingComponents": {

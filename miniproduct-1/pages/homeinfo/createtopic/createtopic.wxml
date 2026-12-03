@@ -39,11 +39,11 @@
    </view>
   </view>
   <view class='contact'>
-    <input class="input-text" placeholder="请输入联系方式" style="font-size: 32rpx;color: #333;" placeholder-style="color:#828282;font-size:32rpx;"
+    <input class="input-text" placeholder="请输入联系方式" style="font-size: 32rpx;color:var(--text-content);" placeholder-style="color:#828282;font-size:32rpx;"
     bindinput="contactInput"/>
   </view>
   <view class='addressinfo' bindtap='chooseAddress'>
-    <view class='address-text' wx:if='{{showAddress==true}}' style="color:#292929">{{address}}</view>
+    <view class='address-text' wx:if='{{showAddress==true}}' style="color:var(--text-content)">{{address}}</view>
     <view class='address-text' wx:else >请选择位置</view>
   </view>
   <view class='push-button' bindtap='addButtonClick'>

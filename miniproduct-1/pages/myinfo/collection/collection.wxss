@@ -1,16 +1,16 @@
 /* pages/myinfo/collection/collection.wxss */
 /* pages/myinfo/history/history.wxss */
 page{
-  background-color: white;
+  background-color: var(--bg-page);
 }
 
 .backview{
-  background-color: white;
+  background-color: var(--bg-page);
   width: 100vw;
   height: 100%;
 }
 
 .scroll-page{
-  background-color: white;
+  background-color: var(--bg-page);
   height: 100%;
 }

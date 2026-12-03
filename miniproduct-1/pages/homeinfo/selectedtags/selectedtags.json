@@ -1,7 +1,7 @@
 {
-  "backgroundTextStyle": "light",
-  "navigationBarBackgroundColor": "#fff",
+  "backgroundTextStyle": "@backgroundTextStyle",
+  "navigationBarBackgroundColor": "@navBackgroundColor",
   "navigationBarTitleText": "选择标签",
-  "navigationBarTextStyle": "black",
+  "navigationBarTextStyle": "@navTextStyle",
   "enablePullDownRefresh": true
 }

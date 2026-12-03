@@ -1,6 +1,6 @@
 /* pages/adoption/common.wxss */
 page {
-  background-color: #f5f5f5;
+  background-color: var(--adoption-bg);
 }
 
 .page {
@@ -8,7 +8,7 @@ page {
   flex-direction: column;
   width: 100vw;
   height: 100vh;
-  background-color: #f5f5f5;
+  background-color: var(--adoption-bg);
 }
 
 .filter-bar {
@@ -16,7 +16,7 @@ page {
   flex-direction: row;
   align-items: center;
   padding: 16rpx 20rpx;
-  background-color: #ffffff;
+  background-color: var(--adoption-surface);
 }
 
 .filter-item {
@@ -26,8 +26,8 @@ page {
   line-height: 64rpx;
   text-align: center;
   font-size: 26rpx;
-  color: #666666;
-  background-color: #f5f5f5;
+  color: var(--adoption-muted);
+  background-color: var(--adoption-surface-2);
   border-radius: 32rpx;
 }
 
@@ -44,7 +44,7 @@ page {
 .notice-section {
   margin: 20rpx;
   padding: 0 24rpx;
-  background-color: #ffffff;
+  background-color: var(--adoption-surface);
   border-radius: 16rpx;
 }
 
@@ -52,7 +52,7 @@ page {
   padding: 24rpx 0 12rpx;
   font-size: 28rpx;
   font-weight: 600;
-  color: #333333;
+  color: var(--adoption-text);
 }
 
 .notice-item {
@@ -60,7 +60,7 @@ page {
   flex-direction: row;
   align-items: flex-start;
   padding: 20rpx 0;
-  border-top: 1rpx solid #f0f0f0;
+  border-top: 1rpx solid var(--adoption-border);
 }
 
 .notice-dot {
@@ -77,21 +77,21 @@ page {
   flex: 1;
   font-size: 28rpx;
   line-height: 40rpx;
-  color: #333333;
+  color: var(--adoption-text);
 }
 
 .notice-time {
   margin-left: 16rpx;
   font-size: 22rpx;
   line-height: 40rpx;
-  color: #8b8b8b;
+  color: var(--adoption-muted);
   flex-shrink: 0;
 }
 
 .card {
   margin: 20rpx;
   padding: 24rpx;
-  background-color: #ffffff;
+  background-color: var(--adoption-surface);
   border-radius: 16rpx;
 }
 
@@ -109,31 +109,31 @@ page {
 }
 
 .badge-applying {
-  color: #ff9500;
-  background-color: #fff2df;
+  color: var(--badge-warning-text);
+  background-color: var(--badge-warning-bg);
 }
 
 .badge-communicating {
-  color: #34a853;
-  background-color: #e8f7ed;
+  color: var(--adoption-brand);
+  background-color: var(--adoption-brand-soft);
 }
 
 .badge-ended {
-  color: #8b8b8b;
-  background-color: #f0f0f0;
+  color: var(--adoption-muted);
+  background-color: var(--adoption-border);
 }
 
 .time {
   margin-left: auto;
   font-size: 24rpx;
-  color: #8b8b8b;
+  color: var(--adoption-muted);
 }
 
 .status-note {
   margin-top: 14rpx;
   font-size: 24rpx;
   line-height: 36rpx;
-  color: #8b8b8b;
+  color: var(--adoption-muted);
 }
 
 .topic {
@@ -142,7 +142,7 @@ page {
   align-items: center;
   margin-top: 20rpx;
   padding: 16rpx;
-  background-color: #f7f7f7;
+  background-color: var(--adoption-surface-2);
   border-radius: 12rpx;
 }
 
@@ -150,7 +150,7 @@ page {
   width: 120rpx;
   height: 120rpx;
   border-radius: 10rpx;
-  background-color: #e5e5e5;
+  background-color: var(--adoption-border);
   flex-shrink: 0;
 }
 
@@ -159,7 +159,7 @@ page {
   align-items: center;
   justify-content: center;
   font-size: 22rpx;
-  color: #8b8b8b;
+  color: var(--adoption-muted);
 }
 
 .topic-desc {
@@ -167,7 +167,7 @@ page {
   margin-left: 20rpx;
   font-size: 28rpx;
   line-height: 40rpx;
-  color: #333333;
+  color: var(--adoption-text);
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
@@ -185,29 +185,29 @@ page {
 .contact-panel {
   margin-top: 20rpx;
   padding: 20rpx;
-  background-color: #f5f5f5;
+  background-color: var(--adoption-surface-2);
   border-radius: 12rpx;
 }
 
 .contact-panel.has-contact {
-  background-color: #e9f7ee;
+  background-color: var(--adoption-brand-soft);
 }
 
 .contact-title {
   font-size: 24rpx;
-  color: #8b8b8b;
+  color: var(--adoption-muted);
 }
 
 .contact-value {
   margin-top: 8rpx;
   font-size: 30rpx;
   line-height: 42rpx;
-  color: #333333;
+  color: var(--adoption-text);
   word-break: break-all;
 }
 
 .contact-panel.has-contact .contact-value {
-  color: #1f8f4a;
+  color: var(--adoption-brand);
   font-weight: 700;
 }
 
@@ -223,9 +223,9 @@ page {
   margin-left: 16rpx;
   padding: 14rpx 28rpx;
   font-size: 26rpx;
-  color: #666666;
-  background-color: #ffffff;
-  border: 1rpx solid #d9d9d9;
+  color: var(--adoption-muted);
+  background-color: var(--adoption-surface);
+  border: 1rpx solid var(--adoption-border);
   border-radius: 12rpx;
 }
 
@@ -239,7 +239,7 @@ page {
   width: 88rpx;
   height: 88rpx;
   border-radius: 44rpx;
-  background-color: #eeeeee;
+  background-color: var(--adoption-surface-2);
   flex-shrink: 0;
 }
 
@@ -252,40 +252,40 @@ page {
 .name {
   font-size: 30rpx;
   font-weight: 600;
-  color: #333333;
+  color: var(--adoption-text);
 }
 
 .profile-panel {
   margin-top: 20rpx;
   padding: 20rpx;
-  background-color: #f7f7f7;
+  background-color: var(--adoption-surface-2);
   border-radius: 12rpx;
 }
 
 .profile-title {
   font-size: 24rpx;
-  color: #8b8b8b;
+  color: var(--adoption-muted);
 }
 
 .profile-summary {
   margin-top: 8rpx;
   font-size: 26rpx;
   line-height: 42rpx;
-  color: #333333;
+  color: var(--adoption-text);
   white-space: pre-wrap;
 }
 
 .divider {
   height: 1rpx;
   margin-top: 20rpx;
-  background-color: #e5e5e5;
+  background-color: var(--adoption-border);
 }
 
 .list-footer {
   padding: 30rpx 0 50rpx;
   text-align: center;
   font-size: 24rpx;
-  color: #8b8b8b;
+  color: var(--adoption-muted);
 }
 
 .dialog-mask {
@@ -298,20 +298,20 @@ page {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: rgba(0, 0, 0, 0.45);
+  background-color: var(--bg-mask);
 }
 
 .dialog-box {
   width: 610rpx;
   padding: 36rpx 36rpx 0;
   box-sizing: border-box;
-  background-color: #ffffff;
+  background-color: var(--adoption-surface);
   border-radius: 20rpx;
 }
 
 .dialog-title {
   font-size: 34rpx;
-  color: #333333;
+  color: var(--adoption-text);
   text-align: center;
 }
 
@@ -319,7 +319,7 @@ page {
   margin-top: 20rpx;
   font-size: 26rpx;
   line-height: 40rpx;
-  color: #666666;
+  color: var(--adoption-muted);
 }
 
 .dialog-textarea {
@@ -330,8 +330,8 @@ page {
   box-sizing: border-box;
   font-size: 28rpx;
   line-height: 40rpx;
-  color: #333333;
-  background-color: #f7f7f7;
+  color: var(--adoption-text);
+  background-color: var(--adoption-surface-2);
   border-radius: 10rpx;
 }
 
@@ -339,14 +339,14 @@ page {
   margin-top: 8rpx;
   text-align: right;
   font-size: 22rpx;
-  color: #8b8b8b;
+  color: var(--adoption-muted);
 }
 
 .dialog-actions {
   display: flex;
   flex-direction: row;
   margin: 20rpx -36rpx 0;
-  border-top: 1rpx solid #ededed;
+  border-top: 1rpx solid var(--adoption-border);
 }
 
 .dialog-btn {
@@ -354,11 +354,11 @@ page {
   padding: 26rpx 0;
   text-align: center;
   font-size: 30rpx;
-  color: #666666;
+  color: var(--adoption-muted);
 }
 
 .dialog-btn + .dialog-btn {
-  border-left: 1rpx solid #ededed;
+  border-left: 1rpx solid var(--adoption-border);
 }
 
 .dialog-btn-primary {

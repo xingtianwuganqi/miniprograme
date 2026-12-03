@@ -53,7 +53,7 @@
     "condition": false
   },
   "compileType": "miniprogram",
-  "libVersion": "2.0.4",
+  "libVersion": "2.16.1",
   "appid": "wx05e819001eb7d221",
   "projectname": "miniprogram-1",
   "isGameTourist": false,

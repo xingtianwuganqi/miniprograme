@@ -1,11 +1,40 @@
-
 {
   "light": {
     "navBackgroundColor": "#ffffff",
-    "navTextStyle": "black"
+    "navTextStyle": "black",
+    "backgroundColor": "#ffffff",
+    "backgroundTextStyle": "dark",
+    "adoptionNavBackgroundColor": "#f5f8f6",
+    "adoptionBackgroundColor": "#f5f8f6",
+    "adoptionSurfaceColor": "#ffffff",
+    "tabBarColor": "#515151",
+    "tabBarSelectedColor": "#ffa500",
+    "tabBarBackgroundColor": "#ffffff",
+    "tabBarBorderStyle": "black",
+    "tabBarIconHome": "icons/icon_tabbar_cat_un.png",
+    "tabBarIconHomeSelected": "icons/icon_tabbar_cat_se.png",
+    "tabBarIconMessage": "icons/icon_tabbar_msg_un.png",
+    "tabBarIconMessageSelected": "icons/icon_tabbar_msg_se.png",
+    "tabBarIconMine": "icons/icon_tabbar_mi_un.png",
+    "tabBarIconMineSelected": "icons/icon_tabbar_mi_se.png"
   },
   "dark": {
-    "navBackgroundColor": "#ffffff",
-    "navTextStyle": "black"
+    "navBackgroundColor": "#1c1c1e",
+    "navTextStyle": "white",
+    "backgroundColor": "#111111",
+    "backgroundTextStyle": "light",
+    "adoptionNavBackgroundColor": "#101512",
+    "adoptionBackgroundColor": "#101512",
+    "adoptionSurfaceColor": "#1a211d",
+    "tabBarColor": "#8e8e93",
+    "tabBarSelectedColor": "#ffa500",
+    "tabBarBackgroundColor": "#1c1c1e",
+    "tabBarBorderStyle": "white",
+    "tabBarIconHome": "icons/icon_tabbar_cat_un_dark.png",
+    "tabBarIconHomeSelected": "icons/icon_tabbar_cat_se_dark.png",
+    "tabBarIconMessage": "icons/icon_tabbar_msg_un_dark.png",
+    "tabBarIconMessageSelected": "icons/icon_tabbar_msg_se_dark.png",
+    "tabBarIconMine": "icons/icon_tabbar_mi_un_dark.png",
+    "tabBarIconMineSelected": "icons/icon_tabbar_mi_se_dark.png"
   }
 }

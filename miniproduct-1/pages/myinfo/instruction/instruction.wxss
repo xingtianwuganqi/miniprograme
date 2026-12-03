@@ -1,6 +1,6 @@
 /* pages/myinfo/instruction/instruction.wxss */
 page{
-  background-color: white;
+  background-color: var(--bg-page);
 }
 
 .back-view{
@@ -13,13 +13,13 @@ page{
   padding-top: 30rpx;
   padding-bottom: 30rpx;
   font-size: 32rpx;
-  color: #333;
+  color: var(--text-content);
   line-height: 60rpx;
 }
 
 .attention{
   font-size: 32rpx;
-  color: #222;
+  color: var(--text-content);
   line-height: 60rpx;
   font-weight: 700;
 }

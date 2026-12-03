@@ -1,9 +1,9 @@
 /* components/emptypage/emptypage.wxss */
 page{
-  background-color: white;
+  background-color: var(--bg-page);
 }
 .back-view{
-  background-color: white;
+  background-color: var(--bg-page);
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -13,7 +13,7 @@ page{
 }
 
 .content{
-  background-color: white;
+  background-color: var(--bg-page);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -25,13 +25,13 @@ page{
 .title {
   text-align: center;
   line-height: 60rpx;
-  color: #333333;
+  color: var(--text-content);
   font-size: 32rpx;
 }
 
 .desc {
   text-align: center;
   line-height: 50rpx;
-  color: #8b8b8b;
+  color: var(--text-desc);
   font-size: 28rpx;
 }

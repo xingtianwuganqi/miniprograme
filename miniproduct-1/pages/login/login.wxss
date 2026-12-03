@@ -1,9 +1,9 @@
 /* pages/login/login.wxss */
 page{
-  background-color: white;
+  background-color: var(--bg-page);
 }
 .back-view{
-  background-color: white;
+  background-color: var(--bg-page);
   width: 100vw;
   height: 100vh;
   display: flex;
@@ -44,7 +44,7 @@ page{
 
 .agreement-view{
   margin-top: 60rpx;
-  color: #999999;
+  color: var(--text-mark);
   height: 30rpx;
   display: flex;
   flex-direction: row;

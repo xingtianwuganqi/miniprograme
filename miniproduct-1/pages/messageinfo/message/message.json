@@ -1,8 +1,8 @@
 {
-  "backgroundColor":"#fff",
-  "backgroundTextStyle":"dark",
-  "navigationBarBackgroundColor": "#fff",
+  "backgroundColor":"@backgroundColor",
+  "backgroundTextStyle":"@backgroundTextStyle",
+  "navigationBarBackgroundColor": "@navBackgroundColor",
   "navigationBarTitleText": "消息",
-  "navigationBarTextStyle": "black",
+  "navigationBarTextStyle": "@navTextStyle",
   "enablePullDownRefresh": true
 }

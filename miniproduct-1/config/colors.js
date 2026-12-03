@@ -20,3 +20,5 @@ var FontsUntil = new Object({
   desc: 26,
   small: 22
 })
+
+module.exports = { ColorsUntil, FontsUntil }

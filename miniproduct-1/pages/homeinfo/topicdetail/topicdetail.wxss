@@ -1,11 +1,11 @@
 /* pages/TopicDetail/TopicDetail.wxss */
 
 page{
-  background-color: white;
+  background-color: var(--bg-page);
 }
 
 .back-view{
-  background-color: white;
+  background-color: var(--bg-page);
   display: flex;
   flex-direction: column;
   width: 100vw;
@@ -13,12 +13,12 @@ page{
 }
 
 .scroll-page{
-  background-color: white;
+  background-color: var(--bg-page);
   padding-bottom: 200rpx;
 }
 
 .bottom-view{
-  background-color: white;
+  background-color: var(--bg-card);
   /* height: 200rpx; */
 }
 
@@ -27,42 +27,38 @@ page{
   flex-direction: row;
   height: 120rpx;
   width: 100%;
-  padding-left: 20rpx;
+  box-sizing: border-box;
+  padding: 0 20rpx;
   align-items: center;
 }
 .empty-head{
   width: 60rpx;
   height: 60rpx;
   border-radius: 30rpx;
-  background-color: #f5f5f5;
+  background-color: var(--bg-muted);
 }
 .head-img{
   width: 80rpx;
   height: 80rpx;
   border-radius: 40rpx;
-  background-color: #f5f5f5;
+  background-color: var(--bg-muted);
 }
 
 .userName{
   display: flex;
   flex-direction: column;
-  color: #000;
+  color: var(--text-title);
   font-size: 32rpx;
   padding-left: 20rpx;
   flex-grow: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
   align-items: flex-start;
 }
 
 .time-item{
   font-size: 24rpx;
-  color: #707070;
-}
-
-.icon-view{
-  width: 60rpx;
-  height: 60rpx;
-  padding-right: 60rpx;
-  flex-grow: 0;
+  color: var(--text-time);
 }
 
 .tag-content{
@@ -90,7 +86,7 @@ page{
 
 .content{
   font-size: 32rpx;
-  color: #333;
+  color: var(--text-content);
   padding-left: 30rpx;
   padding-right: 30rpx;
   text-align: left;
@@ -129,7 +125,7 @@ page{
   justify-content: center;
   align-items:center;
   text-align: center;
-  color:#777777;
+  color:var(--text-time);
   width: 230rpx;
 }
 
@@ -140,6 +136,92 @@ page{
 
 .interaction > .mini-btn > .mini-btn {
   width: 100%;
+}
+
+.topic-share-button {
+  display: flex;
+  flex: 0 0 88rpx;
+  width: 88rpx;
+  height: 88rpx;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.topic-share-icon {
+  width: 44rpx;
+  height: 44rpx;
+}
+
+.topic-share-button::after,
+.topic-video-button::after,
+.topic-video-close::after {
+  border: 0;
+}
+
+.topic-poster-canvas {
+  position: fixed;
+  top: 0;
+  left: -400px;
+  width: 390px;
+  pointer-events: none;
+}
+
+.topic-video-preview {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 110;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-page);
+}
+
+.topic-video-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8rpx 26rpx;
+  font-size: 34rpx;
+}
+
+.topic-video-close {
+  margin: 0;
+  background: transparent;
+  font-size: 28rpx;
+  color: var(--text-note);
+}
+
+.topic-video-player {
+  width: 100%;
+  flex: 1;
+  height: 0;
+  min-height: 0;
+  background: #000;
+}
+
+.topic-video-actions {
+  display: flex;
+  padding: 18rpx 24rpx;
+  padding-bottom: calc(18rpx + env(safe-area-inset-bottom));
+}
+
+.topic-video-button {
+  flex: 1;
+  margin: 0;
+  background: var(--bg-muted);
+  color: var(--text-content);
+  font-size: 30rpx;
+}
+
+.topic-video-save {
+  margin-right: 16rpx;
+  background: #ffa500;
+  color: #fff;
 }
 
 .com-img{
@@ -160,7 +242,7 @@ page{
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: rgba(0, 0, 0, 0.45);
+  background-color: var(--bg-mask);
 }
 
 .dialog-box{
@@ -168,7 +250,7 @@ page{
   max-height: 70vh;
   display: flex;
   flex-direction: column;
-  background-color: #ffffff;
+  background-color: var(--bg-card);
   border-radius: 20rpx;
   overflow: hidden;
 }
@@ -176,7 +258,7 @@ page{
 .dialog-title{
   padding: 36rpx 30rpx 20rpx;
   font-size: 34rpx;
-  color: #333333;
+  color: var(--text-content);
   text-align: center;
 }
 
@@ -185,7 +267,7 @@ page{
   padding: 0 36rpx 20rpx;
   font-size: 28rpx;
   line-height: 46rpx;
-  color: #333333;
+  color: var(--text-content);
 }
 
 .dialog-message{
@@ -194,14 +276,14 @@ page{
 
 .dialog-link{
   margin-top: 20rpx;
-  color: #4169E1;
+  color: var(--link);
   font-size: 28rpx;
 }
 
 .dialog-actions{
   display: flex;
   flex-direction: row;
-  border-top: 1rpx solid #ededed;
+  border-top: 1rpx solid var(--border);
 }
 
 .dialog-actions-column{
@@ -213,11 +295,11 @@ page{
   padding: 26rpx 0;
   text-align: center;
   font-size: 30rpx;
-  color: #666666;
+  color: var(--text-note);
 }
 
 .dialog-actions-column .dialog-btn{
-  border-top: 1rpx solid #ededed;
+  border-top: 1rpx solid var(--border);
 }
 
 .dialog-actions-column .dialog-btn:first-child{
@@ -229,5 +311,15 @@ page{
 }
 
 .dialog-actions-row .dialog-btn + .dialog-btn{
-  border-left: 1rpx solid #ededed;
+  border-left: 1rpx solid var(--border);
+}
+
+@media (prefers-color-scheme: dark) {
+  /* 分享图标为深色实色，深色模式下反色以保证可见 */
+  .topic-share-icon {
+    filter: invert(0.8);
+  }
+  .icon-size {
+    filter: invert(1);
+  }
 }

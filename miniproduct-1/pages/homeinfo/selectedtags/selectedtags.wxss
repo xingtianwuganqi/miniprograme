@@ -1,6 +1,6 @@
 /* pages/HomeInfo/selectedtags/selectedtags.wxss */
 page{
-  background-color: white;
+  background-color: var(--bg-page);
 }
 
 .tag-content{
@@ -15,7 +15,7 @@ page{
 }
 
 .tag-unselect{
-  background-color: white;
+  background-color: var(--bg-card);
   width: max-content;
   height: 60rpx;
   padding-left: 20rpx;
@@ -23,7 +23,7 @@ page{
   font-size: 32rpx;
   border-style: solid;
   border-width: 2rpx;
-  border-color: #f5f5f5;
+  border-color: var(--border);
   border-radius: 30rpx;
   margin-right: 20rpx;
   margin-bottom: 30rpx;
@@ -31,7 +31,7 @@ page{
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  color: #292929;
+  color: var(--text-content);
 }
 
 .tag-select{

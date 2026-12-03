@@ -1,8 +1,8 @@
 {
-  "backgroundTextStyle": "light",
-  "navigationBarBackgroundColor": "#fff",
+  "backgroundTextStyle": "@backgroundTextStyle",
+  "navigationBarBackgroundColor": "@navBackgroundColor",
   "navigationBarTitleText": "发布",
-  "navigationBarTextStyle": "black",
+  "navigationBarTextStyle": "@navTextStyle",
   "usingComponents": {
     "getAddress": "../../../components/citypicker/citypicker"
   }

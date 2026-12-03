@@ -1,6 +1,6 @@
 /* pages/homeinfo/searchpage/searchpage.wxss */
 page{
-  background-color: white;
+  background-color: var(--bg-page);
 }
 .backview{
   width: 100vw;
@@ -12,13 +12,13 @@ page{
 .searchback {
   width: 100%;
   height: 100rpx;
-  background-color: white;
+  background-color: var(--bg-card);
   display: flex;
   flex-grow: 0;
 }
 
 .searchview{
-  background-color: #f5f5f5;
+  background-color: var(--bg-muted);
   margin: auto;
   height: 80rpx;
   width: 690rpx;
@@ -29,7 +29,7 @@ page{
   justify-content: flex-start;
   align-items: center;
   font-size: 28rpx;
-  color: #666;
+  color: var(--text-note);
   text-align: left;
 }
 
@@ -41,7 +41,7 @@ page{
 .keywords-view{
   width: 100%;
   flex-grow: 1;
-  background-color: white;
+  background-color: var(--bg-page);
 }
 
 .tag-content{
@@ -55,23 +55,23 @@ page{
 }
 
 .tags {
-  background-color: #fff;
+  background-color: var(--bg-card);
   width: max-content;
   padding-left: 20rpx;
   padding-right: 20rpx;
   border-radius: 20rpx;
   border-style:solid;
-  border-color:#EDEDED;
+  border-color:var(--border);
   border-width:2rpx;
   margin-right: 20rpx;
   margin-bottom: 20rpx;
   font-size: 32rpx;
-  color:#666666;
+  color:var(--text-note);
 }
 
 .scroll-back{
   position: relative;
-  background-color: white;
+  background-color: var(--bg-page);
   flex-grow: 1;
 }
 
@@ -80,6 +80,6 @@ page{
   right: 0rpx;
   top: 0rpx;
   bottom: 0rpx;
-  background-color: white;
+  background-color: var(--bg-page);
   position: absolute;
 }

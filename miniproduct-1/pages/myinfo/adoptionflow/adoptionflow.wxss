@@ -1,7 +1,7 @@
 /* pages/myinfo/adoptionflow/adoptionflow.wxss */
 page {
-  background-color: #f5f8f6;
-  color: #24332c;
+  background-color: var(--adoption-bg);
+  color: var(--adoption-text);
 }
 
 .flow-page {
@@ -14,7 +14,7 @@ page {
 }
 
 .brand {
-  color: #25835d;
+  color: var(--adoption-brand);
   font-size: 24rpx;
   letter-spacing: 4rpx;
 }
@@ -24,21 +24,21 @@ page {
   font-size: 54rpx;
   line-height: 1.35;
   font-weight: 600;
-  color: #24332c;
+  color: var(--adoption-text);
 }
 
 .lead {
   margin-top: 20rpx;
   font-size: 30rpx;
   line-height: 1.75;
-  color: #66756e;
+  color: var(--adoption-muted);
 }
 
 .section {
   margin: 32rpx 0;
   padding: 40rpx;
-  background-color: #ffffff;
-  border: 1rpx solid #dde8e1;
+  background-color: var(--adoption-surface);
+  border: 1rpx solid var(--adoption-border);
   border-radius: 32rpx;
 }
 
@@ -47,33 +47,33 @@ page {
   font-size: 36rpx;
   line-height: 1.4;
   font-weight: 600;
-  color: #24332c;
+  color: var(--adoption-text);
 }
 
 .flow-item {
   padding: 24rpx 28rpx;
-  background-color: #fbfdfb;
-  border: 1rpx solid #dde8e1;
+  background-color: var(--adoption-surface-2);
+  border: 1rpx solid var(--adoption-border);
   border-radius: 24rpx;
 }
 
 .flow-item.finish {
-  background-color: #edf7f0;
-  border-color: #b5d9c3;
+  background-color: var(--adoption-brand-soft);
+  border-color: var(--adoption-border-strong);
 }
 
 .flow-title {
   font-size: 32rpx;
   line-height: 1.5;
   font-weight: 600;
-  color: #24332c;
+  color: var(--adoption-text);
 }
 
 .flow-desc {
   margin-top: 8rpx;
   font-size: 26rpx;
   line-height: 1.75;
-  color: #66756e;
+  color: var(--adoption-muted);
 }
 
 .flow-arrow {
@@ -81,7 +81,7 @@ page {
   line-height: 52rpx;
   text-align: center;
   font-size: 40rpx;
-  color: #25835d;
+  color: var(--adoption-brand);
 }
 
 .step {
@@ -96,7 +96,7 @@ page {
   font-size: 32rpx;
   line-height: 1.5;
   font-weight: 600;
-  color: #24332c;
+  color: var(--adoption-text);
 }
 
 .step-desc,
@@ -104,16 +104,16 @@ page {
   margin-top: 8rpx;
   font-size: 30rpx;
   line-height: 1.75;
-  color: #66756e;
+  color: var(--adoption-muted);
 }
 
 .note {
   margin-top: 24rpx;
   padding-left: 24rpx;
-  border-left: 6rpx solid #25835d;
+  border-left: 6rpx solid var(--adoption-brand);
   font-size: 28rpx;
   line-height: 1.75;
-  color: #66756e;
+  color: var(--adoption-muted);
 }
 
 .status-item {
@@ -128,8 +128,8 @@ page {
   display: inline-block;
   padding: 2rpx 18rpx;
   border-radius: 32rpx;
-  background-color: #edf7f0;
-  color: #25835d;
+  background-color: var(--adoption-brand-soft);
+  color: var(--adoption-brand);
   font-size: 24rpx;
   font-weight: 600;
 }
@@ -138,7 +138,7 @@ page {
   margin-top: 8rpx;
   font-size: 28rpx;
   line-height: 1.75;
-  color: #66756e;
+  color: var(--adoption-muted);
 }
 
 .tip-item {
@@ -158,7 +158,7 @@ page {
   margin-top: 18rpx;
   margin-right: 16rpx;
   border-radius: 50%;
-  background-color: #25835d;
+  background-color: var(--adoption-brand);
   flex-shrink: 0;
 }
 
@@ -166,7 +166,7 @@ page {
   flex: 1;
   font-size: 28rpx;
   line-height: 1.75;
-  color: #66756e;
+  color: var(--adoption-muted);
 }
 
 .footer {
@@ -174,5 +174,5 @@ page {
   text-align: center;
   font-size: 24rpx;
   line-height: 1.6;
-  color: #66756e;
+  color: var(--adoption-muted);
 }

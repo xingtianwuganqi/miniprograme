@@ -1,9 +1,9 @@
 {
-  "backgroundColor":"#fff",
-  "backgroundTextStyle":"dark",
-  "navigationBarBackgroundColor": "#fff",
+  "backgroundColor":"@backgroundColor",
+  "backgroundTextStyle":"@backgroundTextStyle",
+  "navigationBarBackgroundColor": "@navBackgroundColor",
   "navigationBarTitleText": "我的发布",
-  "navigationBarTextStyle": "black",
+  "navigationBarTextStyle": "@navTextStyle",
   "enablePullDownRefresh": true,
   "onReachBottomDistance":100,
   "usingComponents": {

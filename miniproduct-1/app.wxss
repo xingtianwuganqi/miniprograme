@@ -1,4 +1,102 @@
 /**app.wxss**/
+
+/*
+ * 全局主题变量
+ * 浅色为默认值；深色模式通过 prefers-color-scheme 覆盖。
+ * 页面与自定义组件统一使用这些变量，避免在业务样式中硬编码颜色。
+ */
+page {
+  --bg-page: #ffffff;          /* 页面背景 */
+  --bg-card: #ffffff;          /* 卡片 / 列表项背景 */
+  --bg-muted: #f5f5f5;         /* 次级背景、图片占位、输入框 */
+  --bg-muted-2: #ededed;       /* 分割线、弱背景 */
+  --bg-mask: rgba(0, 0, 0, 0.45);
+
+  --text-title: #000000;       /* 标题 */
+  --text-content: #333333;     /* 正文 */
+  --text-note: #666666;        /* 次要文字 */
+  --text-desc: #8b8b8b;        /* 描述 */
+  --text-mark: #999999;        /* 标记 / 占位 */
+  --text-time: #707070;        /* 时间、辅助信息 */
+  --placeholder: #828282;      /* 输入框 placeholder */
+
+  --border: #ededed;           /* 常规分割线 */
+  --border-light: #f0f0f0;     /* 浅分割线 */
+  --border-strong: #d9d9d9;    /* 描边按钮 */
+
+  --brand: #ffa500;            /* 品牌橘色 */
+  --brand-text: #ffffff;       /* 品牌色上的文字 */
+  --brand-disabled: #ffd28a;   /* 品牌色禁用态 */
+  --link: #4169e1;             /* 链接 */
+  --danger: #e22e1f;           /* 错误 / 红点 */
+  --success: #25835d;          /* 成功 / 领养绿 */
+  --success-soft: #e9f7ee;     /* 成功浅底 */
+
+  --badge-warning-text: #ff9500;
+  --badge-warning-bg: #fff2df;
+  --badge-success-text: #34a853;
+  --badge-success-bg: #e8f7ed;
+
+  /* 领养相关页面使用的绿色系 */
+  --adoption-bg: #f5f8f6;
+  --adoption-surface: #ffffff;
+  --adoption-surface-2: #fbfdfb;
+  --adoption-text: #24332c;
+  --adoption-muted: #66756e;
+  --adoption-brand: #25835d;
+  --adoption-brand-soft: #edf7f0;
+  --adoption-border: #dde8e1;
+  --adoption-border-strong: #b5d9c3;
+
+  background-color: var(--bg-page);
+  color: var(--text-content);
+}
+
+@media (prefers-color-scheme: dark) {
+  page {
+    --bg-page: #111111;
+    --bg-card: #1c1c1e;
+    --bg-muted: #2c2c2e;
+    --bg-muted-2: #2c2c2e;
+    --bg-mask: rgba(0, 0, 0, 0.6);
+
+    --text-title: #f5f5f7;
+    --text-content: #e5e5ea;
+    --text-note: #c7c7cc;
+    --text-desc: #8e8e93;
+    --text-mark: #8e8e93;
+    --text-time: #8e8e93;
+    --placeholder: #8e8e93;
+
+    --border: #38383a;
+    --border-light: #2c2c2e;
+    --border-strong: #48484a;
+
+    --brand: #ffa500;
+    --brand-text: #ffffff;
+    --brand-disabled: #5a4418;
+    --link: #6f9dff;
+    --danger: #ff6b5e;
+    --success: #4cc47b;
+    --success-soft: #12301f;
+
+    --badge-warning-text: #ffb340;
+    --badge-warning-bg: #3a2a12;
+    --badge-success-text: #4cc47b;
+    --badge-success-bg: #12301f;
+
+    --adoption-bg: #101512;
+    --adoption-surface: #1a211d;
+    --adoption-surface-2: #222b25;
+    --adoption-text: #e6efe9;
+    --adoption-muted: #a3b3aa;
+    --adoption-brand: #3fbf86;
+    --adoption-brand-soft: #1c3327;
+    --adoption-border: #2e3c34;
+    --adoption-border-strong: #3f5c49;
+  }
+}
+
 .container {
   height: 100%;
   display: flex;
@@ -7,4 +105,4 @@
   justify-content: space-between;
   padding: 200rpx 0;
   box-sizing: border-box;
-} 
+}

@@ -1,10 +1,10 @@
 {
 
-  "backgroundColor":"#fff",
-  "backgroundTextStyle":"dark",
-  "navigationBarBackgroundColor": "#fff",
+  "backgroundColor":"@backgroundColor",
+  "backgroundTextStyle":"@backgroundTextStyle",
+  "navigationBarBackgroundColor": "@navBackgroundColor",
   "navigationBarTitleText": "浏览记录",
-  "navigationBarTextStyle": "black",
+  "navigationBarTextStyle": "@navTextStyle",
   "enablePullDownRefresh": true,
   "onReachBottomDistance":100,
   "usingComponents": {

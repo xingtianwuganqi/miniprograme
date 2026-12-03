@@ -1,18 +1,18 @@
 /* pages/myinfo/suggestion/suggestion.wxss */
 
 page{
-  background-color: white;
+  background-color: var(--bg-page);
 }
 
 .back-view{
-  background-color: white;
+  background-color: var(--bg-page);
   display: flex;
   flex-direction: column;
 }
 
 .title-view{
   font-size: 32rpx;
-  color: #333333;
+  color: var(--text-content);
   padding-left: 30rpx;
   padding-right: 30rpx;
   padding-top: 20rpx;
@@ -24,7 +24,7 @@ page{
   margin-right: 30rpx;
   height: 400rpx;
   border-width: 1rpx;
-  border-color: #f5f5f5;
+  border-color: var(--border);
   border-radius: 10rpx;
   border-style: solid;
 }
@@ -38,7 +38,7 @@ page{
 
 .contact-view{
   font-size: 32rpx;
-  color: #333333;
+  color: var(--text-content);
   padding-left: 30rpx;
   padding-right: 30rpx;
   padding-top: 40rpx;
@@ -50,7 +50,7 @@ page{
   margin-right: 30rpx;
   height: 100rpx;
   border-width: 1rpx;
-  border-color: #f5f5f5;
+  border-color: var(--border);
   border-radius: 10rpx;
   border-style: solid;
   display: flex;

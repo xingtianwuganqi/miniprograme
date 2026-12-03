@@ -1,9 +1,9 @@
 {
-  "backgroundColor":"#fff",
-  "backgroundTextStyle":"dark",
-  "navigationBarBackgroundColor": "#fff",
+  "backgroundColor":"@backgroundColor",
+  "backgroundTextStyle":"@backgroundTextStyle",
+  "navigationBarBackgroundColor": "@navBackgroundColor",
   "navigationBarTitleText": "关于我们",
-  "navigationBarTextStyle": "black",
+  "navigationBarTextStyle": "@navTextStyle",
   "usingComponents": {
 
   }

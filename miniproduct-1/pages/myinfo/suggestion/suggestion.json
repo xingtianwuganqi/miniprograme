@@ -1,7 +1,7 @@
 {
-  "backgroundColor":"#fff",
-  "backgroundTextStyle":"dark",
-  "navigationBarBackgroundColor": "#fff",
+  "backgroundColor":"@backgroundColor",
+  "backgroundTextStyle":"@backgroundTextStyle",
+  "navigationBarBackgroundColor": "@navBackgroundColor",
   "navigationBarTitleText": "意见反馈",
-  "navigationBarTextStyle": "black"
+  "navigationBarTextStyle": "@navTextStyle"
 }

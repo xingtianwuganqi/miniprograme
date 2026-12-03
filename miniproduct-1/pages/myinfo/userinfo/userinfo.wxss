@@ -1,11 +1,11 @@
 /* pages/myinfo/userinfo/userinfo.wxss */
 
 page{
-  background-color: white;
+  background-color: var(--bg-page);
 }
 
 .back-view{
-  background-color: #f5f5f5;
+  background-color: var(--bg-page);
   width: 100%;
   height: 100%;
 }
@@ -23,7 +23,7 @@ page{
   width: 120rpx;
   height: 120rpx;
   border-radius: 60rpx;
-  background-color: #f5f5f5;
+  background-color: var(--bg-muted);
   margin-left: 30rpx;
 }
 
@@ -33,7 +33,7 @@ page{
   border-radius: 60rpx;
   border-width: 2;
   border-color: white;
-  background-color: #f5f5f5;
+  background-color: var(--bg-muted);
 }
 
 .nickname {
@@ -49,11 +49,11 @@ page{
   flex-direction: row;
   justify-content: flex-start;
   align-items: center;
-  background-color: white;
+  background-color: var(--bg-card);
 }
 
 .line-item{
-  background-color: #f5f5f5;
+  background-color: var(--bg-muted);
   height: 2rpx;
   bottom: 0rpx;
 }
@@ -67,7 +67,7 @@ page{
 .title-view{
   padding-left: 20rpx;
   font-size: 32rpx;
-  color: #333;
+  color: var(--text-content);
 }
 
 .empty-view{
@@ -78,4 +78,11 @@ page{
   height: 25rpx;
   padding-right: 30rpx;
   flex-grow: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* 意见反馈图标为纯黑实色，深色模式下反色以保证可见 */
+  .icon-invert {
+    filter: invert(0.72);
+  }
 }

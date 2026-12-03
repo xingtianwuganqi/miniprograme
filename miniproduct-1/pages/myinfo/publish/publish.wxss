@@ -1,25 +1,25 @@
 /* pages/myinfo/publish/publish.wxss */
 page{
-  background-color: white;
+  background-color: var(--bg-page);
 }
 
 .backview{
-  background-color: white;
+  background-color: var(--bg-page);
   width: 100vw;
   height: 100%;
 }
 
 .scroll-page{
-  background-color: white;
+  background-color: var(--bg-page);
   height: 100%;
 }
 
 .title-view{
   font-size: 30rpx;
-  color: #666666;
+  color: var(--text-note);
   padding-top: 20rpx;
   padding-left: 30rpx;
   padding-right: 30rpx;
   padding-bottom: 20rpx;
-  background-color: #f5f5f5;
+  background-color: var(--bg-muted);
 }

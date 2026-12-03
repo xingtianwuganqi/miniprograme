@@ -1,12 +1,12 @@
 /* pages/HomeInfo/createtopic/createtopic.wxss */
 page{
-  background-color: white;
+  background-color: var(--bg-page);
   height: 100%;
   width: 100%;
 }
 
 .back-view{
-  background-color: white;
+  background-color: var(--bg-page);
   display: flex;
   flex-direction: column;
   /* width: 100vw;
@@ -16,7 +16,7 @@ page{
 }
 
 .scroll-page{
-  background-color: white;
+  background-color: var(--bg-page);
   padding-bottom: 200rpx;
 }
 
@@ -45,9 +45,9 @@ page{
   padding-left: 30rpx;
   padding-right: 30rpx;
   flex-grow: 1;
-  color: #333;
+  color: var(--text-content);
   font-size: 32rpx;
-  background-color: white;
+  background-color: var(--bg-card);
   display: flex;
   flex-direction: column;
 }
@@ -56,7 +56,7 @@ page{
   font-size: 32rpx;
   width: 100%;
   flex-grow: 1;
-  color: #333;
+  color: var(--text-content);
 }
 
 .imageview{
@@ -68,7 +68,7 @@ page{
   width: 215rpx;
   height: 215rpx;
   float: left;
-  background: #f5f5f5;
+  background: var(--bg-muted);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -98,12 +98,12 @@ page{
 .up-text{
   margin-top: 10rpx;
   font-size: 26rpx;
-  color: #666666;
+  color: var(--text-note);
   text-align: center;
 }
 
 .contact{
-  background-color: #f5f5f5;
+  background-color: var(--bg-muted);
   border-radius: 10rpx;
   margin-left: 30rpx;
   margin-right: 30rpx;
@@ -116,7 +116,7 @@ page{
 }
 
 .addressinfo{
-  background-color: #f5f5f5;
+  background-color: var(--bg-muted);
   border-radius: 10rpx;
   margin-top: 10rpx;
   margin-left: 30rpx;
@@ -126,7 +126,7 @@ page{
   flex-direction: row;
   justify-content: flex-start;
   align-items: center;
-  color:#666666;
+  color:var(--text-note);
   /* display: block; */
   /* border: 1rpx solid #000; */
   /* box-sizing: border-box; */
@@ -161,7 +161,7 @@ page{
 .address-text{
   padding-left: 20rpx;
   padding-right: 20rpx;
-  color:#828282;
+  color:var(--placeholder);
   font-size: 32rpx;
 }
 
@@ -170,7 +170,7 @@ page{
   padding-left: 30rpx;
   padding-right: 30rpx;
   margin-bottom: 30rpx;
-  color: #8b8b8b;
+  color: var(--text-desc);
   font-size: 32rpx;
 }
 
@@ -190,7 +190,7 @@ page{
 .add-tags {
   font-size: 32rpx;
   color: #ffa500;
-  background-color: white;
+  background-color: var(--bg-card);
   margin-top: 30rpx;
   margin-bottom: 20rpx;
   padding-left: 30rpx;
@@ -207,7 +207,7 @@ page{
 }
 
 .tag-unselect{
-  background-color: white;
+  background-color: var(--bg-card);
   width: max-content;
   height: 60rpx;
   padding-left: 20rpx;
@@ -215,7 +215,7 @@ page{
   font-size: 32rpx;
   border-style: solid;
   border-width: 2rpx;
-  border-color: #f5f5f5;
+  border-color: var(--border);
   border-radius: 30rpx;
   margin-right: 20rpx;
   margin-bottom: 30rpx;
@@ -223,7 +223,7 @@ page{
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  color: #292929;
+  color: var(--text-content);
 }
 
 .tag-select{
@@ -266,7 +266,7 @@ page{
   padding: 0 40rpx 0 40rpx;
   font-size: 32rpx;
   line-height: 90rpx;
-  border-bottom: 1rpx solid #aaa;
+  border-bottom: 1rpx solid var(--border-strong);
   /* z-index: 100;
   position: absolute; */
 }

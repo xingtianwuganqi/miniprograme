@@ -1,118 +1,126 @@
-# ShipDock CLI 发布素材格式与命令
+# ShipDock CLI 使用说明
 
-ShipDock CLI 在 macOS 上校验 iOS App Store 发布素材，并生成本地上传清单。构建需要 macOS 13 或更新版本及 Swift 6 工具链。
+本项目尚无 release。准备好素材及真实应用标识后，按下面的结构创建发布目录。
 
-## 发布素材目录
+## 发布目录
 
-将 `release/` 替换为项目实际的发布素材目录。默认范围 `all` 会同时校验元数据和截图。
-
-```text
+~~~text
 release/
 ├── shipdock.json
-├── metadata/
-│   ├── copyright.txt
-│   ├── en-US/
+├── ios/
+│   ├── metadata/zh-Hans/
 │   │   ├── name.txt
 │   │   ├── description.txt
-│   │   ├── keywords.txt
-│   │   ├── support_url.txt
-│   │   └── privacy_url.txt
-│   └── zh-Hans/
-│       └── description.txt
-└── screenshots/
-    ├── en-US/
-    │   ├── 2_home.png
-    │   └── 10_detail.png
-    └── zh-Hans/
-        └── 1_home.jpg
-```
+│   │   ├── subtitle.txt
+│   │   └── keywords.txt
+│   └── screenshots/zh-Hans/
+│       ├── 01_home.png
+│       └── 02_detail.png
+└── android/
+    ├── metadata/zh-CN/
+    │   ├── title.txt
+    │   ├── short_description.txt
+    │   └── full_description.txt
+    └── screenshots/zh-CN/
+~~~
 
-`shipdock.json` 示例
+只创建实际使用的平台。目录由商店决定，目标名称在 shipdock.json 中定义。单目标自动选择，多目标使用 --target。默认范围为 metadata，Apple 还支持 screenshots 和 all。Google Play 目前只上传文案，android/screenshots 会给出忽略警告。
 
-```json
+## 目标配置示例
+
+将示例中的应用标识和版本替换成真实值。已有 release 已保留当前应用与版本，示例供新增目标参考。
+
+~~~json
 {
   "schemaVersion": 1,
-  "displayName": "Example",
-  "bundleIdentifier": "com.example.app",
-  "platform": "ios",
-  "appVersion": "1.2.0",
-  "primaryLocale": "en-US"
+  "targets": {
+    "ios": {
+      "store": "app-store",
+      "bundleIdentifier": "com.example.app",
+      "appVersion": "1.0"
+    },
+    "android": {
+      "store": "google-play",
+      "packageName": "com.example.app"
+    }
+  }
 }
-```
+~~~
 
-- `schemaVersion` 固定为 `1`，`platform` 固定为 `ios`。`bundleIdentifier` 和 `appVersion` 必填，`displayName` 和 `primaryLocale` 可省略。配置只存放非敏感信息。
-- 元数据使用 UTF-8。每个语言目录支持 `name.txt`、`subtitle.txt`、`description.txt`、`keywords.txt`、`promotional_text.txt`、`release_notes.txt`、`support_url.txt`、`privacy_url.txt` 和 `marketing_url.txt`。可在 `metadata/` 下放置共用的 `copyright.txt`。
-- 截图支持 `.png`、`.jpg`、`.jpeg`。图片必须符合支持的 iPhone 或 iPad 尺寸，且无 Alpha 通道。按文件名自然排序，例如 `2_home.png` 排在 `10_detail.png` 前。
-- 语言目录使用 ShipDock 识别的 App Store 语言代码，例如 `en-US`、`zh-Hans`、`ja`。`metadata/default/` 会被跳过。素材请使用普通文件和目录。
+Apple 使用 Deliver 字段名及 zh-Hans、en-US、ja 等语言代码。Google 使用 title.txt、short_description.txt、full_description.txt 及 zh-CN、en-US、ja-JP 等语言代码。文本使用 UTF-8，Apple 截图使用符合设备尺寸要求的 PNG/JPEG，自然文件名排序。
 
-## CLI 命令
+## 校验与计划
 
-从任意项目目录运行 ShipDock 仓库中的 CLI。以下示例通过 `--package-path` 指定 CLI 所在仓库，并用绝对路径定位当前项目的发布素材。
+从项目根目录运行，素材目录为 "$PWD/release"。只有一个目标时可以省略 --target。
 
-```bash
-swift run --package-path "$HOME/Desktop/Github/shipdock" shipdock --help
-swift run --package-path "$HOME/Desktop/Github/shipdock" shipdock doctor --format json
-swift run --package-path "$HOME/Desktop/Github/shipdock" shipdock validate "$PWD/release" --scope all
-swift run --package-path "$HOME/Desktop/Github/shipdock" shipdock plan "$PWD/release" --scope metadata --format json
-```
+~~~bash
+/Users/jingjun/Desktop/Github/shipdock/.build/release/shipdock doctor "$PWD/release" --target ios --format json
+/Users/jingjun/Desktop/Github/shipdock/.build/release/shipdock validate "$PWD/release" --target ios --format json
+/Users/jingjun/Desktop/Github/shipdock/.build/release/shipdock plan "$PWD/release" --target ios --format json
+/Users/jingjun/Desktop/Github/shipdock/.build/release/shipdock plan "$PWD/release" --target ios --scope screenshots --format json
+~~~
 
-如果 `shipdock` 已加入 `PATH`，可以直接运行以下命令。
+plan 展示最终文案、实际来源、文件哈希和计划 ID。迁移或修改素材后重新生成计划。manifest 的 path 是暂存路径，sourcePath 是源文件路径，GUI 使用 sourcePath ?? path 定位文件。
 
-```text
-shipdock doctor [--format text|json]
-shipdock validate <release-dir> [--scope metadata|screenshots|all] [--format text|json]
-shipdock plan <release-dir> [--scope metadata|screenshots|all] [--format text|json]
-```
+## Apple 凭证与同步
 
-- `doctor` 探测本机 Fastlane 可执行文件。`validate` 校验配置及素材。`plan` 在校验通过后生成本地清单，包含发布目标、范围、文件 SHA-256 和计划 ID。
-- 默认输出为 `text`。`--format json` 在 stdout 输出单个带 `schemaVersion` 的 JSON 对象。
-- 退出码 `0` 表示成功，`2` 表示参数或本地校验失败，`3` 表示所需能力不可用。
+凭证 JSON 使用 key_id、issuer_id 和指向 .p8 的 key_path。相对 key_path 以凭证 JSON 所在目录为基准。凭证和私钥存放在发布目录和 Git 仓库之外。
 
-## App Store Connect 凭证检查
-
-在任意目录运行此命令，校验凭证 JSON 和它引用的 `.p8` 私钥。
-
-```bash
+~~~bash
 /Users/jingjun/Desktop/Github/shipdock/.build/release/shipdock doctor \
   --credentials "/Users/jingjun/Documents/AppStoreConnectApikey/app_store_connect.json" \
   --format json
-```
+~~~
 
-`credentialsValid: true` 表示凭证通过本地校验。
+同步文案
 
-## 同步到 App Store Connect
-
-在项目目录的交互式终端运行 `sync`。把 `$PWD/release` 换成实际的发布素材目录。支持 `metadata`、`screenshots` 和 `all`，默认 `all`。需要本机 Fastlane 2.237.0、仓库外的团队凭证 JSON，以及 App Store Connect 中与 `shipdock.json` 一致、处于 Prepare for Submission 的 iOS 版本。
-
-### 本机 Fastlane 安装状态
-
-本机已安装 Fastlane 2.237.0，可在终端直接运行 `fastlane`。通过独立安装提供的命令入口是 `/opt/homebrew/bin/fastlane`。运行 `command -v fastlane` 可查看当前终端选中的入口。
-
-```bash
-command -v fastlane
-fastlane --version
-fastlane deliver --help
-/Users/jingjun/Desktop/Github/shipdock/.build/release/shipdock doctor --format json
-```
-
-以上本机检查均已通过。真实 App Store Connect 上传尚未验收。
-
-仅同步文案
-
-```bash
+~~~bash
 /Users/jingjun/Desktop/Github/shipdock/.build/release/shipdock sync "$PWD/release" \
+  --target ios \
   --credentials "/Users/jingjun/Documents/AppStoreConnectApikey/app_store_connect.json" \
   --scope metadata --format json
-```
+~~~
 
-仅同步截图
+同步截图，需先准备好截图素材
 
-```bash
+~~~bash
 /Users/jingjun/Desktop/Github/shipdock/.build/release/shipdock sync "$PWD/release" \
+  --target ios \
   --credentials "/Users/jingjun/Documents/AppStoreConnectApikey/app_store_connect.json" \
   --scope screenshots --format json
-```
+~~~
 
-先核对终端显示的目标、范围、文件和计划 ID，输入 `sync` 确认。Fastlane 生成预览并等待上传时，输入 `upload` 继续。也可加 `--plan-id <id>` 要求当前素材与先前生成的计划一致。使用 JSON 输出时，确认提示和过程状态出现在 stderr，最终结果写到 stdout。
+在交互式终端执行。核对目标、版本、文件和计划 ID 后输入 sync，Fastlane 准备完毕后输入 upload。Apple 要求匹配的 Prepare for Submission 版本，文案同步要求审核附件为空，截图同步要求已有截图完成处理。本机需要 Fastlane 2.237.0。
 
-元数据同步要求目标没有审核附件。截图同步要求线上已有截图处理完成，Fastlane 可能调整截图排序。`all` 的上传可能部分完成。退出码 `4` 表示凭证、权限或缺少交互终端，`5` 表示远端预检或 Fastlane 失败，`6` 表示结果未知，`130` 表示上传前取消。出现失败或未知状态时，先核对 App Store Connect 再决定是否重试。
+## 本机凭证绑定
+
+注册并绑定一次后可省略 --credentials。这里保存文件引用和目标绑定。
+
+~~~bash
+/Users/jingjun/Desktop/Github/shipdock/.build/release/shipdock credentials add apple-team --file "/Users/jingjun/Documents/AppStoreConnectApikey/app_store_connect.json"
+/Users/jingjun/Desktop/Github/shipdock/.build/release/shipdock credentials bind apple-team "$PWD/release" --target ios
+/Users/jingjun/Desktop/Github/shipdock/.build/release/shipdock sync "$PWD/release" --target ios
+~~~
+
+本机注册表位于 ~/.config/shipdock/profiles.json。项目移动、目标改名或应用标识变更后重新绑定，--credentials 可临时覆盖绑定。
+
+## Google Play 文案
+
+项目已配置 android 目标并准备好文案后使用。服务账号 JSON 应存放在发布目录外。
+
+~~~bash
+/Users/jingjun/Desktop/Github/shipdock/.build/release/shipdock credentials add google-team --file "<google-service-account-json>"
+/Users/jingjun/Desktop/Github/shipdock/.build/release/shipdock credentials bind google-team "$PWD/release" --target android
+/Users/jingjun/Desktop/Github/shipdock/.build/release/shipdock plan "$PWD/release" --target android --format json
+/Users/jingjun/Desktop/Github/shipdock/.build/release/shipdock sync "$PWD/release" --target android --format json
+~~~
+
+Google 同步需输入 sync，商店详情页跨轨道共享。提交使用 changes_not_sent_for_review=true，并关闭自动参数回退重试。
+
+## 结果与迁移
+
+JSON stdout 返回单个带 schemaVersion 的对象，确认提示和过程状态写 stderr。退出码 0 表示成功，2 表示参数、素材或计划问题，3 表示环境不可用，4 表示凭证、权限或缺少交互终端，5 表示远端预检或明确失败，6 表示结果未知，130 表示上传前取消。失败或未知后核对商店再决定是否重试。
+
+新 ios/ 或 android/ 存在时只读取对应平台目录，缺少时兼容旧路径。新项目直接采用平台目录。
+
+完整目录规则见 [平台素材目录](/Users/jingjun/Desktop/Github/shipdock/docs/platform-layout.md)，凭证和目标规则见 [目标与凭证](/Users/jingjun/Desktop/Github/shipdock/docs/targets-and-credentials.md)。

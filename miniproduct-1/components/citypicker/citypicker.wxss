@@ -11,7 +11,7 @@
 }
  
 .goods-detail .mask {
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--bg-mask);
 }
  
 .goodsdetail {
@@ -20,7 +20,7 @@
   bottom: 0;
   width: 750rpx;
   height: 1000rpx;
-  background: #fff;
+  background: var(--bg-card);
   z-index: 20;
   overflow: hidden;
 }
@@ -29,7 +29,7 @@
   height: 100rpx;
   width: 750rpx;
   box-sizing: border-box;
-  border-bottom: 1rpx solid #f0f0f0;
+  border-bottom: 1rpx solid var(--border-light);
   display: flex;
   padding: 0 0 0 20rpx;
   position: relative;
@@ -42,7 +42,7 @@
   box-sizing: border-box;
   /* border: 1rpx solid #000; */
   font-size: 32rpx;
-  color: #333;
+  color: var(--text-content);
   overflow: hidden; 
   text-overflow:ellipsis;
   white-space:nowrap; 
@@ -53,9 +53,9 @@
   padding: 0 20rpx 0 20rpx;
   line-height: 100rpx;
   box-sizing: border-box;
-  border-bottom: 1rpx solid #e22e1f;
+  border-bottom: 1rpx solid var(--danger);
   font-size: 32rpx;
-  color: #333;
+  color: var(--text-content);
   overflow:hidden; 
   text-overflow:ellipsis;
   white-space:nowrap; 
@@ -79,7 +79,7 @@
   /* border: 1rpx solid #000; */
   font-size: 32rpx;
   /* color: #e22e1f; */
-  border-bottom: 1rpx solid #e22e1f;
+  border-bottom: 1rpx solid var(--danger);
 }
  
 .goodsdetail-top-r {
@@ -99,14 +99,14 @@
   /* border: 1rpx solid #000; */
   font-size: 32rpx;
   /* color: #e22e1f; */
-  border-bottom: 1rpx solid #e22e1f;
+  border-bottom: 1rpx solid var(--danger);
 }
  
 .goodsdetail-top-cancel {
   position: absolute;
   right: 0;
   top: 0;
-  color: #aaa;
+  color: var(--text-mark);
   height: 100rpx;
   padding: 0 40rpx 0 20rpx;
   line-height: 100rpx;
@@ -135,12 +135,12 @@
   width: 670rpx;
   line-height: 100rpx;
   font-size: 32rpx;
-  border-bottom: 1rpx solid #f0f0f0;
+  border-bottom: 1rpx solid var(--border-light);
   box-sizing: border-box;
   display: flex;
   /* border: 1rpx solid #000; */
   position: relative;
-  color: #333;
+  color: var(--text-content);
 }
  
 .icon-cheveron-right:before {
@@ -161,5 +161,5 @@
   position: absolute;
   right: 0;
   top: 0;
-  color: #d0d0d0;
+  color: var(--text-mark);
 }

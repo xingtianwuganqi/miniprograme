@@ -1,6 +1,6 @@
 /* pages/myinfo/aboutus/aboutus.wxss */
 page{
-  background-color: white;
+  background-color: var(--bg-page);
 }
 
 .back-view{
@@ -13,7 +13,7 @@ page{
   padding-top: 30rpx;
   padding-bottom: 30rpx;
   font-size: 32rpx;
-  color: #333;
+  color: var(--text-content);
   line-height: 60rpx;
 }
 

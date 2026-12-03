@@ -1,11 +1,11 @@
 /* pages/myinfo/reportpage/reportpage.wxss */
 page{
-  background-color: white;
+  background-color: var(--bg-page);
 }
 .back-view{
   display: flex;
   flex-direction: column;
-  background-color: white;
+  background-color: var(--bg-page);
 }
 
 .gridview{
@@ -18,7 +18,7 @@ page{
   width: 48%;
   height: 100rpx;
   float: left;
-  background: white
+  background: var(--bg-card)
 }
 
 .gridview-cell{
@@ -29,7 +29,7 @@ page{
   justify-content: flex-start;
   align-items: center;
   font-size: 30rpx;
-  color: #292929;
+  color: var(--text-content);
 }
 
 .empty-view{
@@ -43,7 +43,7 @@ page{
   padding-top: 20rpx;
   padding-bottom: 15rpx;
   font-size: 30rpx;
-  color: #333;
+  color: var(--text-content);
 }
 
 .push-button{

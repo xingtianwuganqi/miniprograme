@@ -5,6 +5,8 @@ import network from '../../../config/network.js'
 const api = require('../../../config/api.js')
 const adoption = require('../../../config/adoption.js')
 const analytics = require('../../../utils/analytics.js')
+const topicPoster = require('../../../utils/topicPoster.js')
+const topicVideo = require('../../../utils/topicVideo.js')
 Page({
 
   /**
@@ -13,6 +15,10 @@ Page({
   data: {
     topic_id: null,
     topicInfo: null,
+    posterCanvasHeight: 1,
+    videoProgress: '',
+    shareVideoPath: '',
+    videoAction: '',
     bottomHeight: null,
     adoptionState: null,
     adoptionStateError: null,
@@ -105,6 +111,8 @@ Page({
    * 生命周期函数--监听页面隐藏
    */
   onHide: function () {
+    this.cancelPosterExport()
+    this.cancelVideoExport()
     // 离开页面时清理私人联系面板，避免再次进入时继续展示
     this.pendingProfile = null
     this.currentApplication = null
@@ -122,7 +130,10 @@ Page({
    * 生命周期函数--监听页面卸载
    */
   onUnload: function () {
-
+    this.cancelPosterExport()
+    this.cancelVideoExport()
+    this.detailUnloaded = true
+    if (!this.data.videoAction) topicVideo.discardVideo(this.data.shareVideoPath)
   },
 
   /**
@@ -143,18 +154,182 @@ Page({
    * 用户点击右上角分享
    */
   onShareAppMessage: function () {
-    var id = this.data.topic_id
-    var path = '/pages/homeinfo/topicdetail/topicdetail?topic_id=' + id
-    console.log(path)
-    var imgUrl = ''
-    if (this.data.topicInfo.imgs.length > 0) {
-      imgUrl = 'https://img.rxswift.cn/' + this.data.topicInfo.imgs[0]
-    }
+    const topic = this.data.topicInfo || {}
+    const path = '/pages/homeinfo/topicdetail/topicdetail?topic_id=' + this.data.topic_id
     return {
-      title: this.data.topicInfo.content,
+      title: topic.content || '真命天喵',
       path: path,
-      imageUrl: imgUrl
+      imageUrl: topicPoster.imageURL(topic.imgs && topic.imgs[0], app.imgBaseUrl)
     }
+  },
+
+  openSharePanel() {
+    if (this.posterExport || this.videoExport || !this.data.topicInfo) return
+    wx.showActionSheet({
+      itemList: ['分享图片', '分享视频'],
+      success: ({ tapIndex }) => {
+        if (this.detailUnloaded) return
+        if (tapIndex === 0) this.generateSharePoster()
+        if (tapIndex === 1) this.generateShareVideo()
+      }
+    })
+  },
+
+  cancelPosterExport() {
+    if (!this.posterExport) return
+    this.posterExport = null
+    wx.hideLoading()
+  },
+
+  async generateSharePoster() {
+    if (this.posterExport || this.videoExport) return
+
+    const topic = this.data.topicInfo
+    const source = topic && topicPoster.imageURL(topic.imgs && topic.imgs[0], app.imgBaseUrl)
+    if (!source) {
+      wx.showToast({ title: '帖子暂无可导出的图片', icon: 'none' })
+      return
+    }
+    const task = {}
+    this.posterExport = task
+    const topicId = Number(topic.topic_id || this.data.topic_id)
+    if (topicId > 0) {
+      analytics.track('export_image', 'topic_detail', { publish_type: 'adoption', object_id: topicId })
+    }
+    wx.showLoading({ title: '正在生成图片', mask: true })
+    let path
+    try {
+      const state = this.data.adoptionState
+      const workflow = state && state.workflowStatus || topic.workflow_status
+      path = await topicPoster.exportPoster(this, { ...topic, topic_id: topicId }, workflow, source, task)
+    } catch (error) {
+      if (this.posterExport !== task) return
+    }
+    if (this.posterExport !== task) return
+    this.cancelPosterExport()
+    if (!path) {
+      wx.showToast({ title: '图片生成失败，请重试', icon: 'none' })
+      return
+    }
+    const preview = () => wx.previewImage({
+      urls: [path],
+      fail: () => wx.showToast({ title: '图片打开失败，请重试', icon: 'none' })
+    })
+    if (typeof wx.showShareImageMenu === 'function') {
+      wx.showShareImageMenu({
+        path: path,
+        fail: error => {
+          if (!/cancel/i.test(error.errMsg || '')) preview()
+        }
+      })
+    } else {
+      preview()
+    }
+  },
+
+  async generateShareVideo() {
+    if (this.videoExport || this.posterExport) return
+    const topic = this.data.topicInfo
+    const urls = (topic && Array.isArray(topic.imgs) ? topic.imgs : [])
+      .map(path => topicPoster.imageURL(path, app.imgBaseUrl)).filter(Boolean)
+    if (!urls.length) {
+      wx.showToast({ title: '帖子暂无可导出的视频图片', icon: 'none' })
+      return
+    }
+    if (!topicVideo.supported()) {
+      wx.showToast({ title: '请升级微信后再生成视频', icon: 'none' })
+      return
+    }
+    const topicId = Number(topic.topic_id || this.data.topic_id)
+    if (topicId > 0) {
+      analytics.track('export_video', 'topic_detail', { publish_type: 'adoption', object_id: topicId })
+    }
+    const state = this.data.adoptionState
+    const workflow = (state && state.workflowStatus) || topic.workflow_status
+    this.setData({ videoProgress: '正在加载视频图片…' })
+    const task = topicVideo.exportVideo({ ...topic, topic_id: topicId }, workflow, urls, app.imgBaseUrl, progress => {
+      if (this.videoExport === task) this.setData({ videoProgress: `正在生成视频 ${progress}%` })
+    })
+    this.videoExport = task
+    try {
+      const path = await task.result
+      if (this.videoExport !== task) {
+        topicVideo.discardVideo(path)
+        return
+      }
+      this.setData({ shareVideoPath: path })
+    } catch (error) {
+      if (this.videoExport !== task) return
+      const message = error && error.message
+      wx.showToast({ title: message === topicVideo.LOAD_FAILED || message === topicVideo.TIMED_OUT
+        ? message : topicVideo.FAILED, icon: 'none' })
+    } finally {
+      if (this.videoExport === task) {
+        this.videoExport = null
+        this.setData({ videoProgress: '' })
+      }
+    }
+  },
+
+  cancelVideoExport() {
+    if (!this.videoExport) return
+    this.videoExport.cancel()
+    this.videoExport = null
+    this.setData({ videoProgress: '' })
+  },
+
+  closeVideoPreview() {
+    if (this.data.videoAction) return
+    const path = this.data.shareVideoPath
+    this.setData({ shareVideoPath: '' }, () => topicVideo.discardVideo(path))
+  },
+
+  videoPreviewFailed() {
+    wx.showToast({ title: '视频预览失败，请重试', icon: 'none' })
+  },
+
+  saveShareVideo() {
+    this.performVideoAction('save', (path, callbacks) => wx.saveVideoToPhotosAlbum({ filePath: path, ...callbacks }))
+  },
+
+  sendShareVideo() {
+    if (typeof wx.shareVideoMessage !== 'function') {
+      wx.showToast({ title: '请保存到相册后分享', icon: 'none' })
+      return
+    }
+    wx.createVideoContext('topic-video-preview', this).pause()
+    this.performVideoAction('share', (path, callbacks) => wx.shareVideoMessage({ videoPath: path, ...callbacks }))
+  },
+
+  performVideoAction(action, invoke) {
+    const path = this.data.shareVideoPath
+    if (!path || this.data.videoAction) return
+    this.setData({ videoAction: action })
+    invoke(path, {
+      success: () => {
+        if (!this.detailUnloaded && action === 'save') {
+          wx.showToast({ title: '视频已保存到相册', icon: 'success' })
+        }
+      },
+      fail: error => {
+        const message = error && error.errMsg || ''
+        if (this.detailUnloaded || /cancel/i.test(message)) return
+        if (action === 'save' && /auth deny|auth denied|authorize no response/i.test(message)) {
+          wx.showModal({
+            title: '允许保存到相册',
+            content: '请在微信设置中允许本小程序保存到相册。',
+            confirmText: '去设置',
+            success: ({ confirm }) => { if (confirm) wx.openSetting() }
+          })
+          return
+        }
+        wx.showToast({ title: action === 'save' ? '保存失败，请检查相册权限' : '分享失败，可保存到相册后分享', icon: 'none' })
+      },
+      complete: () => {
+        if (this.detailUnloaded) topicVideo.discardVideo(path)
+        else this.setData({ videoAction: '' })
+      }
+    })
   },
   /**点赞按钮点击 */
   likeButtonClick:function(event) {

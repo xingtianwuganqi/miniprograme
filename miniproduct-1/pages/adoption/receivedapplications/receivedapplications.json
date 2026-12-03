@@ -1,5 +1,9 @@
 {
   "navigationBarTitleText": "收到的申请",
+  "navigationBarBackgroundColor": "@adoptionNavBackgroundColor",
+  "navigationBarTextStyle": "@navTextStyle",
+  "backgroundColor": "@adoptionBackgroundColor",
+  "backgroundTextStyle": "@backgroundTextStyle",
   "enablePullDownRefresh": true,
   "onReachBottomDistance": 100,
   "usingComponents": {

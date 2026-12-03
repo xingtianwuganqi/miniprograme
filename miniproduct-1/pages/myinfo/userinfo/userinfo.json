@@ -1,7 +1,7 @@
 {
   "usingComponents": {},
-  "backgroundTextStyle": "light",
-  "navigationBarBackgroundColor": "#fff",
+  "backgroundTextStyle": "@backgroundTextStyle",
+  "navigationBarBackgroundColor": "@navBackgroundColor",
   "navigationBarTitleText": "我的",
-  "navigationBarTextStyle": "black"
+  "navigationBarTextStyle": "@navTextStyle"
 }

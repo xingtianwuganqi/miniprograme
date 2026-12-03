@@ -26,35 +26,38 @@
     "pages/adoption/receivedapplications/receivedapplications"
   ],
   "window": {
-    "backgroundColor": "#fff",
-    "backgroundTextStyle": "dark",
+    "backgroundColor": "@backgroundColor",
+    "backgroundTextStyle": "@backgroundTextStyle",
     "navigationBarBackgroundColor": "@navBackgroundColor",
     "navigationBarTitleText": "Weixin",
-    "navigationBarTextStyle": "@navTextStyle"
+    "navigationBarTextStyle": "@navTextStyle",
+    "backgroundColorTop": "@backgroundColor",
+    "backgroundColorBottom": "@backgroundColor"
   },
   "style": "v2",
   "sitemapLocation": "sitemap.json",
   "tabBar": {
-    "color": "#515151",
-    "selectedColor": "#ffa500",
-    "backgroundColor": "white",
+    "color": "@tabBarColor",
+    "selectedColor": "@tabBarSelectedColor",
+    "backgroundColor": "@tabBarBackgroundColor",
+    "borderStyle": "@tabBarBorderStyle",
     "list": [
       {
         "pagePath": "pages/homeinfo/homepage/homepage",
-        "iconPath": "icons/icon_tabbar_cat_un.png",
-        "selectedIconPath": "icons/icon_tabbar_cat_se.png",
+        "iconPath": "@tabBarIconHome",
+        "selectedIconPath": "@tabBarIconHomeSelected",
         "text": "首页"
       },
       {
         "pagePath": "pages/messageinfo/message/message",
-        "iconPath": "icons/icon_tabbar_msg_un.png",
-        "selectedIconPath": "icons/icon_tabbar_msg_se.png",
+        "iconPath": "@tabBarIconMessage",
+        "selectedIconPath": "@tabBarIconMessageSelected",
         "text": "消息"
       },
       {
         "pagePath": "pages/myinfo/userinfo/userinfo",
-        "iconPath": "icons/icon_tabbar_mi_un.png",
-        "selectedIconPath": "icons/icon_tabbar_mi_se.png",
+        "iconPath": "@tabBarIconMine",
+        "selectedIconPath": "@tabBarIconMineSelected",
         "text": "我的"
       }
     ]
